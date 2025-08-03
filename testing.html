@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horizontal Scroll Cards with GSAP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+      /* Tambahkan sedikit CSS agar animasi smooth */
+      .card {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+
+    <div id="scrollContainer" class="overflow-x-scroll whitespace-nowrap px-10 py-20 scroll-smooth">
+      <div class="flex space-x-6 w-max">
+        <!-- Kartu-kartu -->
+        <div class="card bg-blue-500 text-white w-72 h-48 rounded-xl flex items-center justify-center text-xl">Card 1</div>
+        <div class="card bg-red-500 text-white w-72 h-48 rounded-xl flex items-center justify-center text-xl">Card 2</div>
+        <div class="card bg-green-500 text-white w-72 h-48 rounded-xl flex items-center justify-center text-xl">Card 3</div>
+        <div class="card bg-purple-500 text-white w-72 h-48 rounded-xl flex items-center justify-center text-xl">Card 4</div>
+        <div class="card bg-yellow-500 text-white w-72 h-48 rounded-xl flex items-center justify-center text-xl">Card 5</div>
+      </div>
+    </div>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      const cards = document.querySelectorAll(".card");
+
+      cards.forEach((card) => {
+        gsap.to(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: "left center",
+            end: "right center",
+            scrub: true,
+            scroller: "#scrollContainer",
+            horizontal: true
+          },
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power2.out"
+        });
+      });
+
+      // Optional: ubah scroll mouse vertical jadi horizontal
+      const container = document.getElementById("scrollContainer");
+      container.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        container.scrollLeft += e.deltaY;
+      });
+    </script>
+  </body>
+</html>

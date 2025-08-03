@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noen Studio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <!-- ScrollSmoother requires ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'ClashDisplay-Extralight';
+            src: url('assets/fonts/ClashDisplay-Extralight.woff2') format('woff2'),
+                 url('assets/fonts/ClashDisplay-Extralight.woff') format('woff'),
+                 url('assets/fonts/ClashDisplay-Extralight.ttf') format('truetype');
+            font-weight: 200;
+            font-display: swap;
+            font-style: normal;
+          }
+          @font-face {
+            font-family: 'ClashDisplay-Light';
+            src: url('assets/fonts/ClashDisplay-Light.woff2') format('woff2'),
+                 url('assets/fonts/ClashDisplay-Light.woff') format('woff'),
+                 url('assets/fonts/ClashDisplay-Light.ttf') format('truetype');
+            font-weight: 300;
+            font-display: swap;
+            font-style: normal;
+          }
+          @font-face {
+            font-family: 'ClashDisplay-Regular';
+            src: url('assets/fonts/ClashDisplay-Regular.woff2') format('woff2'),
+                 url('assets/fonts/ClashDisplay-Regular.woff') format('woff'),
+                 url('assets/fonts/ClashDisplay-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-display: swap;
+            font-style: normal;
+          }
+          @font-face {
+            font-family: 'ClashDisplay-Medium';
+            src: url('assets/fonts/ClashDisplay-Medium.woff2') format('woff2'),
+                 url('assets/fonts/ClashDisplay-Medium.woff') format('woff'),
+                 url('assets/fonts/ClashDisplay-Medium.ttf') format('truetype');
+            font-weight: 500;
+            font-display: swap;
+            font-style: normal;
+          }
+          @font-face {
+            font-family: 'ClashDisplay-Semibold';
+            src: url('assets/fonts/ClashDisplay-Semibold.woff2') format('woff2'),
+                 url('assets/fonts/ClashDisplay-Semibold.woff') format('woff'),
+                 url('assets/fonts/ClashDisplay-Semibold.ttf') format('truetype');
+            font-weight: 600;
+            font-display: swap;
+            font-style: normal;
+          }
+          @font-face {
+            font-family: 'ClashDisplay-Bold';
+            src: url('assets/fonts/ClashDisplay-Bold.woff2') format('woff2'),
+                 url('assets/fonts/ClashDisplay-Bold.woff') format('woff'),
+                 url('assets/fonts/ClashDisplay-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-display: swap;
+            font-style: normal;
+          }
+          @font-face {
+            font-family: 'ClashDisplay-Variable';
+            src: url('assets/fonts/ClashDisplay-Variable.woff2') format('woff2'),
+                 url('assets/fonts/ClashDisplay-Variable.woff') format('woff'),
+                 url('assets/fonts/ClashDisplay-Variable.ttf') format('truetype');
+            font-weight: 200 700;
+            font-display: swap;
+            font-style: normal;
+          }
+        .font-clash-bold{
+            font-family: ClashDisplay-Bold;
+        }
+        .font-clash-semibold{
+            font-family: ClashDisplay-Semibold;
+        }
+        .font-clash-medium{
+            font-family: ClashDisplay-Medium;
+        }
+        .font-clash-regular{
+            font-family: ClashDisplay-Regular;
+        }
+        .font-clash-light{
+            font-family: ClashDisplay-Light;
+        }
+        .font-oswald-light {
+            font-family: "Oswald", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 300;
+            font-style: normal;
+        }
+        .font-oswald-regular {
+            font-family: "Oswald", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+        }  
+    </style>
+</head>
+<body class="bg-[#FFF9EF] overflow-x-hidden">
+    <div id="cursor" class=" w-[15px] h-[15px] fixed bg-[#334EAC] font-clash-bold z-9 flex flex-row items-center justify-center rounded-full text-[2px] text-white pointer-events-none"></div>
+    <div id="main">
+        <nav class=" mx-[1.25rem] sm:mx-[2.5rem] mt-[1.25rem] mb-[8rem]  max-w-full">
+            <div class="flex items-center justify-between">
+                <div>
+                    <a href="index.html"><img src="assets/image/logo.png" alt=""></a>
+                </div>
+                <div id="info" class="info-wrapper relative z-11">
+                    <p class="font-oswald-light text-base hidden sm:block">+UI/UX Design & Web Development</p>
+                </div>
+                <div id="info" class="info-wrapper relative z-11">
+                    <p class="font-oswald-light text-base hidden sm:block" >+Design Studio Base on (Indonesia)</p>
+                </div>
+                <div id="info" class="info-wrapper relative z-11">
+                    <p class="font-oswald-light text-base hidden sm:block">+ Denpasar, Bali <span id="clock"></span> (GMT+8)</p>
+                </div>
+                <div id="info" class="me-1 sm:me-[1.25rem] info-wrapper z-11 border-black">
+                    <button onclick="showPopup()" type="button" class="border-2 rounded-2xl py-1 px-6 font-clash-bold cursor-pointer text-sm">
+                        Menu
+                    </button>
+                </div>
+            </div>
+            <div id="Overlay" class="w-[289px] h-[257px] absolute top-0 end-0 mx-[1.25rem] sm:mx-[2.5rem] mt-1 hidden z-12">
+                <div id="cardMenu" class="flex flex-col bg-[#334EAC] opacity-0 rounded-2xl p-[1.25rem]">
+                    <div class="text-end absolute mt-[1rem] mb-[1.25rem] top-0 end-0 me-1 sm:me-[1.25rem]">
+                        <button onclick="hidePopup()" type="button" class="border-2 border-white rounded-2xl py-1 px-6 font-clash-bold text-white cursor-pointer text-sm">
+                            Close
+                        </button>
+                    </div>
+                    <div class="flex flex-col pt-[1.25rem] mt-[1.25rem]">
+                        <div>
+                            <a href="work.html"><h1 id="nav-links" class="font-clash-bold text-white text-base sm:text-xl">WORK</h1></a>
+                        </div>
+                        <div>
+                            <a href="info.html"><h1 id="nav-links" class="font-clash-bold text-white text-base sm:text-xl">INFO</h1></a>
+                        </div>
+                        <div>
+                            <a href="contact.html"><h1 id="nav-links" class="font-clash-bold text-white text-base sm:text-xl">CONTACT</h1></a>
+                        </div>
+                    </div>
+                    <div class="flex flex-row items-center justify-between pt-[1.25rem]">
+                        <div>
+                            <a href=""><p id="social" class="font-oswald-light text-white text-sm sm:text-base">Instagram</p></a>
+                        </div>
+                        <div>
+                            <a href=""><p id="social" class="font-oswald-light text-white text-sm sm:text-base">Dribble</p></a>
+                        </div>
+                        <div>
+                            <a href=""><p id="social" class="font-oswald-light text-white text-sm sm:text-base">Behance</p></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Hero -->
+        <div class="mx-[1.25rem] sm:mx-[2.5rem] mt:[16rem] sm:mt-[16rem] max-w-full ">
+            <div class="relative will-change-transform">
+                <div class="grid grid-cols-3 sm:grid-cols-6 items-end gap-2">
+                    <div class="img-wrapper overflow-clip relative cursor-pointer" >
+                        <a href="work_detail.html">
+                            <div class="bg-transparent w-full h-full absolute z-10"></div>
+                            <img id="hero" src="assets/image/work.png" alt="">
+                        </a>
+                    </div>
+                    <div class="img-wrapper overflow-clip relative cursor-pointer">
+                        <a href="work_detail.html">
+                            <div class="w-full h-full bg-transparent absolute z-10"></div>
+                            <img id="hero" src="assets/image/work2.png" alt="">
+                        </a>
+                    </div>
+                    <div class="img-wrapper overflow-clip relative cursor-pointer">
+                        <a href="work_detail.html">
+                            <div class="w-full h-full bg-transparent absolute z-99"></div>
+                            <img id="hero" src="assets/image/work3.png" alt="">
+                        </a>
+                    </div>
+                    <div class="overflow-clip relative inline-block sm:hidden">
+                        <p id="hero" class=" font-oswald-light text-base text-[#334EAC] bg-[#FFF9EF] hidden">Design studio based in Bali, we collaborate on digital products that help people experience your brand the way it’s meant to be</p>
+                    </div>
+                    <div class="img-wrapper overflow-clip relative cursor-pointer">
+                        <a href="work_detail.html">
+                            <div class="w-full h-full bg-transparent absolute z-99"></div>
+                            <img id="hero" src="assets/image/work4.png" alt="">
+                        </a>
+                    </div>
+                    <div class="overflow-clip relative sm:inline-block hidden">
+                        <p id="hero" class=" font-oswald-light text-base text-[#334EAC] bg-[#FFF9EF] ">Design studio based in Bali, we collaborate on digital products that help people experience your brand the way it’s meant to be</p>
+                    </div>
+                    <div class="img-wrapper overflow-clip relative cursor-pointer" >
+                        <a href="work_detail.html">
+                            <div class="w-full h-full bg-transparent absolute z-99"></div>
+                            <img id="hero" src="assets/image/work5.png" alt="">
+                        </a>
+                    </div>
+                </div>  
+            </div>
+            <div>
+                <h1 id="brand" class=" font-clash-bold text-[6rem] sm:text-[24rem] text-[#334EAC] leading-none sm:leading-[19rem] subpixel-antialiased text-start sm:text-end tracking-tight">NOEN.</h1>
+                <p id="hero" class=" font-oswald-light text-sm text-[#334EAC] bg-[#FFF9EF]">Design studio based in Bali, we collaborate on digital products that help people experience your brand the way it’s meant to be</p>
+            </div>
+        </div>  
+    </div> 
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger,ScrollSmoother,ScrollToPlugin,SplitText)
+            let split = SplitText.create("#brand", { type: "words, chars", mask: "chars", });
+            gsap.from(split.chars, {
+                duration: 1, 
+                delay: 1,
+                x: -180,
+                ease: "power4.inOut",      
+                autoAlpha: 0, 
+                stagger: 0.2 
+            });
+            gsap.from("#hero",{
+                x:-100,
+                autoAlpha: 0, 
+                duration:1,
+                ease: "power2.inOut",
+                stagger:0.2
+            })
+            gsap.from("#info",{
+                autoAlpha: 0, 
+                duration:1,
+                delay: 1.5,
+                stagger:0.3
+            })
+
+            let main = document.querySelector('#main');
+            let cursor = document.querySelector('#cursor');
+            let imgWrapper = document.querySelectorAll('.img-wrapper');
+            let infoWrapper = document.querySelectorAll('.info-wrapper');
+            let isCursorScaled = false;
+
+            // Gunakan gsap.quickTo untuk performa lebih baik
+            let xTo = gsap.quickTo(cursor, "x", { duration: 0.4, ease: "power3.out" });
+            let yTo = gsap.quickTo(cursor, "y", { duration: 0.4, ease: "power3.out" });
+
+            main.addEventListener('mousemove', function(e){
+                xTo(e.clientX);
+                yTo(e.clientY);
+            });
+
+            imgWrapper.forEach(function(elements){
+                elements.addEventListener('mouseenter', function(){
+                    if (!isCursorScaled) {
+                        isCursorScaled = true;
+                        cursor.innerHTML = 'View Case';
+                        gsap.to(cursor, {
+                            scale: 5,
+                            duration: 0.3,
+                            ease: "power3.out"
+                        });
+                    }
+                });
+            
+                elements.addEventListener('mouseleave', function(){
+                    if (isCursorScaled) {
+                        isCursorScaled = false;
+                        cursor.innerHTML = '';
+                        gsap.to(cursor, {
+                            scale: 1,
+                            duration: 0.3,
+                            ease: "power3.out"
+                        });
+                    }
+                });
+            });
+            infoWrapper.forEach(function(elements){
+                elements.addEventListener('mouseenter', function(){
+                    if (!isCursorScaled) {
+                        isCursorScaled = true;
+                        gsap.to(cursor, {
+                            scale: 5,
+                            duration: 0.3,
+                            ease: "power3.out"
+                        });
+                        gsap.to(elements, {
+                            color: "white",
+                            borderColor:"white",
+                            duration: 0.3,
+                            ease: "power3.out"
+                        });
+                    }
+                });
+            
+                elements.addEventListener('mouseleave', function(){
+                    if (isCursorScaled) {
+                        isCursorScaled = false;
+                        cursor.innerHTML = '';
+                        gsap.to(cursor, {
+                            scale: 1,
+                            duration: 0.3,
+                            ease: "power3.out"
+                        });
+                        gsap.to(elements, {
+                            color: "black",
+                            borderColor:"black",
+                            duration: 0.3,
+                            ease: "power3.out"
+                        });
+                    }
+                });
+            });
+        });
+        function showPopup() {
+            document.getElementById("Overlay").style.display = "block";
+            let splitSocial = SplitText.create("#social", { type: "words, chars", mask: "chars", });
+            let splitLinks = SplitText.create("#nav-links", { type: "words, chars", mask: "chars", });
+            gsap.from(splitSocial.chars, {
+                duration: 1, 
+                x: -280,
+                ease: "power4.inOut",      
+                autoAlpha: 0, 
+                stagger: 0.05 
+            });
+            gsap.from(splitLinks.chars, {
+                duration: 1, 
+                x: -280,
+                ease: "power4.inOut",      
+                autoAlpha: 0, 
+                stagger: 0.05 
+            });
+            gsap.to("#cardMenu", {
+                duration: 0.8,
+                opacity: 1,
+                ease: "power2.inOut"
+            });
+        }
+      
+        function hidePopup() {
+            gsap.to("#cardMenu", {
+                duration: 0.3,
+                opacity: 0,
+                ease: "power1.in",
+                onComplete: () => {
+                document.getElementById("Overlay").style.display = "none";
+                }
+            });
+        }
+        function BaliClock() {
+            const now = new Date();
+            const waktuGMT8 = now.toLocaleTimeString('id-ID', {
+                timeZone: 'Asia/Makassar', // bisa juga 'Asia/Singapore'
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+            });
+            let h = now.getHours();
+            let m = now.getMinutes();
+            let s = now.getSeconds();
+            document.getElementById('clock').innerHTML =  h + ":" + m + ":" + s;
+        }
+      
+        setInterval(BaliClock, 1000);
+        BaliClock(); 
+    </script>
+</body>
+</html>
